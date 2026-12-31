@@ -28,6 +28,25 @@ fn arg(args: &[String], name: &str) -> String {
         })
 }
 
+/// The key file holds secret seeds. Create it owner-only (0600) on Unix.
+fn write_secret(path: &str, data: &[u8]) {
+    use std::io::Write;
+    let mut opts = fs::OpenOptions::new();
+    opts.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut f = opts.open(path).expect("open key file");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        f.set_permissions(fs::Permissions::from_mode(0o600)).expect("key file mode");
+    }
+    f.write_all(data).expect("write key file");
+}
+
 fn parse_addr(s: &str) -> [u8; 20] {
     let v = hex::decode(s.trim_start_matches("0x")).expect("address hex");
     v.try_into().expect("address length")
@@ -53,7 +72,7 @@ fn main() {
         "keygen" => {
             let out = arg(&args, "--out");
             let keys = keygen().expect("keygen");
-            fs::write(&out, serde_json::to_string_pretty(&keys.to_file()).unwrap()).unwrap();
+            write_secret(&out, serde_json::to_string_pretty(&keys.to_file()).unwrap().as_bytes());
             println!("wrote {out}");
             println!("lean_pk 0x{}", hex::encode(keys.lean_pk));
             println!("slh_pk 0x{}", hex::encode(&keys.slh_pk));

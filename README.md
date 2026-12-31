@@ -188,6 +188,8 @@ The key file holds secret seeds. Keep it off shared disks.
 - KEYSTORE has no canonical address yet. The SDK uses the research placeholder
   `0x0000000000000000000000000000000000008571` only as documentation.
 - leanSPHINCS signing in this SDK does not enforce the published signing limit.
+- A non-signing (bystander) member can inflate VERIFY gas (measured 1,374,078 vs 941,479). Wallets should cap VERIFY gas or pick the signers themselves.
+- `authenticateTransaction` takes the bound message from calldata, so the caller (default account or frame) must bind it to the transaction signature hash.
 - This repository has not had a formal audit.
 - Nothing here was sent to a public network.
 
