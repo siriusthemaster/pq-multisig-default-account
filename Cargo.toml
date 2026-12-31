@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["sdk", "vendor/keccak256", "vendor/lean_sphincs"]
+

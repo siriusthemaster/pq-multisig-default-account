@@ -1,0 +1,13 @@
+[package]
+name = "keccak256"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Vendored Keccak-256 crate from leanEthereum/leanVM, used by leanSPHINCS."
+publish = false
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]

@@ -1,0 +1,17 @@
+[package]
+name = "lean_sphincs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Vendored leanSPHINCS crate from leanEthereum/leanVM."
+publish = false
+
+[features]
+default = ["std"]
+std = ["keccak256/std"]
+
+[dependencies]
+keccak256 = { path = "../keccak256", default-features = false }
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,12 @@
+/target
+/vendor/leanVM/target
+/contracts/out
+/contracts/cache
+/contracts/broadcast
+/contracts/halmos/out
+/contracts/halmos/cache
+/contracts/lib/forge-std/.git
+*.swp
+.DS_Store
+__pycache__/
+*.pyc

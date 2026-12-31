@@ -1,0 +1,18 @@
+[package]
+name = "pqms_prove"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "pqms_prove"
+path = "../../../../stark/src/main.rs"
+
+[dependencies]
+lean_vm = { path = "../lean_vm" }
+lean_sphincs = { path = "../lean_sphincs" }
+serde_json = "1"
+hex = "0.4"
+
+[lints]
+workspace = true

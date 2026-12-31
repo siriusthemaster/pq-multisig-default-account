@@ -1,0 +1,24 @@
+{
+  "bound": "052f1adf2d64783975edb2e2fd890d4cf3c256504454ecd362fee51c284bac1c",
+  "claims_lean_sphincs": 1,
+  "full_2_of_3_statement_proved": false,
+  "lean_message": "052f1adf2d64783975edb2e2fd890d4cf3c256504454ecd362fee51c284bac1c0000000000000000",
+  "leanvm_commit": "4747573cd981f0cd73c042486ced6bc698fb5682",
+  "log_inv_rate": 1,
+  "low_memory": true,
+  "missing": [
+    "SLH-DSA-SHA2-128s verification inside the STARK",
+    "ML-DSA-44 verification inside the STARK",
+    "2-of-3 policy: two distinct algorithms and two distinct keys",
+    "membership of both keys in the committed key set",
+    "binding of chain id, account, and nonce, except that the leanSPHINCS message is bound || 8 zero bytes"
+  ],
+  "native_verify_ms": 20.786868,
+  "proof_bytes": 259824,
+  "prove_ms": 99.367864,
+  "proved": true,
+  "rustflags": "-C target-cpu=native",
+  "setup_ms": 694.882875,
+  "statement": "the committed leanSPHINCS key signed the 40-byte lean message derived from the bound sighash",
+  "threads": 2
+}
